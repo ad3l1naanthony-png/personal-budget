@@ -7,45 +7,104 @@
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: Arial, sans-serif; background: #f0f2f5; color: #333; }
-        header { background: #1A56DB; color: white; padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; }
-        header h1 { font-size: 24px; }
-        nav button { background: rgba(255,255,255,0.2); color: white; border: none; padding: 10px 20px; margin-left: 10px; border-radius: 8px; cursor: pointer; font-size: 14px; }
+
+        /* HEADER */
+        header { background: #1A56DB; color: white; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+        header h1 { font-size: 20px; }
+        nav { display: flex; gap: 8px; flex-wrap: wrap; }
+        nav button { background: rgba(255,255,255,0.2); color: white; border: none; padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 13px; }
         nav button.active, nav button:hover { background: white; color: #1A56DB; }
-        .container { max-width: 1100px; margin: 30px auto; padding: 0 20px; }
-        .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 30px; }
-        .card { background: white; border-radius: 12px; padding: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
-        .card h3 { font-size: 14px; color: #6B7280; margin-bottom: 8px; }
-        .card .amount { font-size: 28px; font-weight: bold; }
+
+        /* BOTTOM NAV за телефон */
+        .bottom-nav { display: none; position: fixed; bottom: 0; left: 0; right: 0; background: white; border-top: 1px solid #E5E7EB; z-index: 50; }
+        .bottom-nav button { flex: 1; padding: 12px 8px; border: none; background: none; font-size: 11px; color: #6B7280; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+        .bottom-nav button.active { color: #1A56DB; }
+        .bottom-nav button span.icon { font-size: 20px; }
+
+        /* CONTAINER */
+        .container { max-width: 1100px; margin: 24px auto; padding: 0 16px; }
+
+        /* CARDS */
+        .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px; }
+        .card { background: white; border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        .card h3 { font-size: 13px; color: #6B7280; margin-bottom: 8px; }
+        .card .amount { font-size: 26px; font-weight: bold; }
         .income { color: #0E9F6E; }
         .expense { color: #E02424; }
         .balance { color: #1A56DB; }
-        .section { background: white; border-radius: 12px; padding: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); margin-bottom: 24px; }
-        .section h2 { font-size: 18px; margin-bottom: 20px; color: #111928; }
-        .filters { display: flex; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
-        .filters select, .filters input { padding: 8px 12px; border: 1px solid #E5E7EB; border-radius: 8px; font-size: 14px; }
-        .filters button { padding: 8px 20px; background: #1A56DB; color: white; border: none; border-radius: 8px; cursor: pointer; }
+
+        /* SECTION */
+        .section { background: white; border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); margin-bottom: 20px; }
+        .section h2 { font-size: 17px; margin-bottom: 16px; color: #111928; }
+        .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 12px; }
+
+        /* FILTERS */
+        .filters { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+        .filters select, .filters input { padding: 8px 12px; border: 1px solid #E5E7EB; border-radius: 8px; font-size: 13px; flex: 1; min-width: 120px; }
+        .filters button { padding: 8px 16px; background: #1A56DB; color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 13px; }
+
+        /* TABLE — скрива се на телефон */
+        .table-wrap { overflow-x: auto; }
         table { width: 100%; border-collapse: collapse; }
-        th { text-align: left; padding: 12px; background: #F9FAFB; color: #6B7280; font-size: 13px; border-bottom: 1px solid #E5E7EB; }
-        td { padding: 12px; border-bottom: 1px solid #F3F4F6; font-size: 14px; }
+        th { text-align: left; padding: 10px 12px; background: #F9FAFB; color: #6B7280; font-size: 12px; border-bottom: 1px solid #E5E7EB; white-space: nowrap; }
+        td { padding: 10px 12px; border-bottom: 1px solid #F3F4F6; font-size: 13px; }
         tr:hover td { background: #F9FAFB; }
-        .badge { padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: bold; }
+
+        /* CARD LIST — показва се на телефон вместо таблица */
+        .card-list { display: none; flex-direction: column; gap: 10px; }
+        .list-item { background: #F9FAFB; border-radius: 10px; padding: 14px; display: flex; justify-content: space-between; align-items: center; }
+        .list-item-left { display: flex; flex-direction: column; gap: 4px; }
+        .list-item-left .name { font-weight: bold; font-size: 14px; }
+        .list-item-left .meta { font-size: 12px; color: #6B7280; }
+        .list-item-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+        .list-item-right .amount { font-weight: bold; font-size: 15px; }
+
+        /* BADGE */
+        .badge { padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: bold; }
         .badge.income { background: #D1FAE5; color: #065F46; }
         .badge.expense { background: #FEE2E2; color: #991B1B; }
-        .btn { padding: 10px 20px; border: none; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: bold; }
+
+        /* BUTTONS */
+        .btn { padding: 9px 18px; border: none; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: bold; }
         .btn-primary { background: #1A56DB; color: white; }
-        .btn-danger { background: #FEE2E2; color: #E02424; }
-        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 100; justify-content: center; align-items: center; }
-        .modal.open { display: flex; }
-        .modal-box { background: white; border-radius: 12px; padding: 32px; width: 480px; max-width: 95%; }
-        .modal-box h3 { margin-bottom: 20px; font-size: 18px; }
-        .form-group { margin-bottom: 16px; }
-        .form-group label { display: block; font-size: 13px; color: #6B7280; margin-bottom: 6px; }
-        .form-group input, .form-group select { width: 100%; padding: 10px 12px; border: 1px solid #E5E7EB; border-radius: 8px; font-size: 14px; }
-        .form-actions { display: flex; gap: 12px; justify-content: flex-end; margin-top: 20px; }
+        .btn-danger { background: #FEE2E2; color: #E02424; padding: 6px 10px; border-radius: 6px; border: none; cursor: pointer; font-size: 13px; }
         .btn-secondary { background: #F3F4F6; color: #374151; }
+
+        /* MODAL */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 100; justify-content: center; align-items: flex-end; }
+        .modal.open { display: flex; }
+        .modal-box { background: white; border-radius: 16px 16px 0 0; padding: 28px 24px; width: 100%; max-height: 90vh; overflow-y: auto; }
+        .modal-box h3 { margin-bottom: 18px; font-size: 17px; }
+        .form-group { margin-bottom: 14px; }
+        .form-group label { display: block; font-size: 12px; color: #6B7280; margin-bottom: 5px; }
+        .form-group input, .form-group select { width: 100%; padding: 10px 12px; border: 1px solid #E5E7EB; border-radius: 8px; font-size: 14px; }
+        .form-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 18px; }
+
+        /* PAGE */
         .page { display: none; }
         .page.active { display: block; }
-        .empty { text-align: center; padding: 40px; color: #9CA3AF; }
+        .empty { text-align: center; padding: 40px; color: #9CA3AF; font-size: 14px; }
+
+        /* Padding за bottom nav на телефон */
+        .pb-mobile { padding-bottom: 0; }
+
+        /* ── RESPONSIVE ────────────────────────────────── */
+        @media (max-width: 768px) {
+            header nav { display: none; }
+            .bottom-nav { display: flex; }
+            .pb-mobile { padding-bottom: 70px; }
+            .cards { grid-template-columns: 1fr 1fr; }
+            .card .amount { font-size: 20px; }
+            .table-wrap table { display: none; }
+            .card-list { display: flex; }
+            .modal { align-items: flex-end; }
+            .modal-box { border-radius: 16px 16px 0 0; }
+            .container { margin: 16px auto; }
+        }
+
+        @media (max-width: 400px) {
+            .cards { grid-template-columns: 1fr; }
+        }
     </style>
 </head>
 <body>
@@ -53,23 +112,23 @@
 <header>
     <h1>💰 PersonalBudget</h1>
     <nav>
-        <button class="active" onclick="showPage('dashboard')">📊 Табло</button>
-        <button onclick="showPage('transactions')">💳 Транзакции</button>
-        <button onclick="showPage('categories')">🏷️ Категории</button>
+        <button class="active" onclick="showPage('dashboard', this)">📊 Табло</button>
+        <button onclick="showPage('transactions', this)">💳 Транзакции</button>
+        <button onclick="showPage('categories', this)">🏷️ Категории</button>
     </nav>
 </header>
 
-<div class="container">
+<div class="container pb-mobile">
 
     <!-- DASHBOARD -->
     <div id="page-dashboard" class="page active">
         <div class="cards">
             <div class="card">
-                <h3>Приходи този месец</h3>
+                <h3>Приходи</h3>
                 <div class="amount income" id="total-income">0.00 лв</div>
             </div>
             <div class="card">
-                <h3>Разходи този месец</h3>
+                <h3>Разходи</h3>
                 <div class="amount expense" id="total-expenses">0.00 лв</div>
             </div>
             <div class="card">
@@ -79,19 +138,22 @@
         </div>
         <div class="section">
             <h2>Разбивка по категории</h2>
-            <table>
-                <thead><tr><th>Категория</th><th>Тип</th><th>Сума</th><th>Транзакции</th></tr></thead>
-                <tbody id="report-table"><tr><td colspan="4" class="empty">Няма данни</td></tr></tbody>
-            </table>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Категория</th><th>Тип</th><th>Сума</th><th>Брой</th></tr></thead>
+                    <tbody id="report-table"><tr><td colspan="4" class="empty">Няма данни</td></tr></tbody>
+                </table>
+            </div>
+            <div class="card-list" id="report-list"></div>
         </div>
     </div>
 
     <!-- TRANSACTIONS -->
     <div id="page-transactions" class="page">
         <div class="section">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+            <div class="section-header">
                 <h2>Транзакции</h2>
-                <button class="btn btn-primary" onclick="openModal('add-transaction')">+ Нова транзакция</button>
+                <button class="btn btn-primary" onclick="openModal('add-transaction')">+ Нова</button>
             </div>
             <div class="filters">
                 <select id="filter-type" onchange="loadTransactions()">
@@ -102,29 +164,48 @@
                 <select id="filter-category" onchange="loadTransactions()">
                     <option value="">Всички категории</option>
                 </select>
-                <input type="date" id="filter-from" onchange="loadTransactions()" placeholder="От дата">
-                <input type="date" id="filter-to" onchange="loadTransactions()" placeholder="До дата">
+                <input type="date" id="filter-from" onchange="loadTransactions()">
+                <input type="date" id="filter-to" onchange="loadTransactions()">
             </div>
-            <table>
-                <thead><tr><th>Дата</th><th>Описание</th><th>Категория</th><th>Тип</th><th>Сума</th><th></th></tr></thead>
-                <tbody id="transactions-table"><tr><td colspan="6" class="empty">Зареждане...</td></tr></tbody>
-            </table>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Дата</th><th>Описание</th><th>Категория</th><th>Тип</th><th>Сума</th><th></th></tr></thead>
+                    <tbody id="transactions-table"><tr><td colspan="6" class="empty">Зареждане...</td></tr></tbody>
+                </table>
+            </div>
+            <div class="card-list" id="transactions-list"></div>
         </div>
     </div>
 
     <!-- CATEGORIES -->
     <div id="page-categories" class="page">
         <div class="section">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+            <div class="section-header">
                 <h2>Категории</h2>
-                <button class="btn btn-primary" onclick="openModal('add-category')">+ Нова категория</button>
+                <button class="btn btn-primary" onclick="openModal('add-category')">+ Нова</button>
             </div>
-            <table>
-                <thead><tr><th>Цвят</th><th>Име</th><th>Тип</th><th></th></tr></thead>
-                <tbody id="categories-table"><tr><td colspan="4" class="empty">Зареждане...</td></tr></tbody>
-            </table>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Цвят</th><th>Име</th><th>Тип</th><th></th></tr></thead>
+                    <tbody id="categories-table"></tbody>
+                </table>
+            </div>
+            <div class="card-list" id="categories-list"></div>
         </div>
     </div>
+</div>
+
+<!-- BOTTOM NAV за телефон -->
+<div class="bottom-nav">
+    <button class="active" onclick="showPage('dashboard', this)">
+        <span class="icon">📊</span>Табло
+    </button>
+    <button onclick="showPage('transactions', this)">
+        <span class="icon">💳</span>Транзакции
+    </button>
+    <button onclick="showPage('categories', this)">
+        <span class="icon">🏷️</span>Категории
+    </button>
 </div>
 
 <!-- MODAL: Нова транзакция -->
@@ -188,7 +269,7 @@
 </div>
 
 <script>
-const API = 'http://127.0.0.1:8000/api/v1';
+const API = window.location.origin + '/api/v1';
 let categories = [];
 
 async function api(path, method='GET', body=null) {
@@ -200,11 +281,14 @@ async function api(path, method='GET', body=null) {
     return res.json();
 }
 
-function showPage(name) {
+function showPage(name, btn) {
     document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-    document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('nav button, .bottom-nav button').forEach(b => b.classList.remove('active'));
     document.getElementById('page-' + name).classList.add('active');
-    event.target.classList.add('active');
+    // Активирай всички бутони за тази страница
+    document.querySelectorAll('nav button, .bottom-nav button').forEach(b => {
+        if (b.getAttribute('onclick') && b.getAttribute('onclick').includes(name)) b.classList.add('active');
+    });
     if (name === 'dashboard') loadDashboard();
     if (name === 'transactions') loadTransactions();
     if (name === 'categories') loadCategories();
@@ -229,18 +313,29 @@ async function loadDashboard() {
         document.getElementById('total-income').textContent = parseFloat(r.total_income).toFixed(2) + ' лв';
         document.getElementById('total-expenses').textContent = parseFloat(r.total_expenses).toFixed(2) + ' лв';
         document.getElementById('net-balance').textContent = parseFloat(r.net_balance).toFixed(2) + ' лв';
-        const tbody = document.getElementById('report-table');
-        if (r.by_category.length === 0) {
-            tbody.innerHTML = '<tr><td colspan="4" class="empty">Няма данни за този месец</td></tr>';
-        } else {
-            tbody.innerHTML = r.by_category.map(c => `
-                <tr>
-                    <td>${c.name}</td>
-                    <td><span class="badge ${c.type}">${c.type === 'income' ? 'Приход' : 'Разход'}</span></td>
-                    <td><strong>${parseFloat(c.total).toFixed(2)} лв</strong></td>
-                    <td>${c.count}</td>
-                </tr>`).join('');
-        }
+
+        const rows = r.by_category.length === 0
+            ? '<tr><td colspan="4" class="empty">Няма данни за този месец</td></tr>'
+            : r.by_category.map(c => `<tr>
+                <td>${c.name}</td>
+                <td><span class="badge ${c.type}">${c.type === 'income' ? 'Приход' : 'Разход'}</span></td>
+                <td><strong>${parseFloat(c.total).toFixed(2)} лв</strong></td>
+                <td>${c.count}</td>
+            </tr>`).join('');
+        document.getElementById('report-table').innerHTML = rows;
+
+        const listEl = document.getElementById('report-list');
+        listEl.innerHTML = r.by_category.map(c => `
+            <div class="list-item">
+                <div class="list-item-left">
+                    <span class="name">${c.name}</span>
+                    <span class="meta">${c.count} транзакции</span>
+                </div>
+                <div class="list-item-right">
+                    <span class="amount ${c.type}">${parseFloat(c.total).toFixed(2)} лв</span>
+                    <span class="badge ${c.type}">${c.type === 'income' ? 'Приход' : 'Разход'}</span>
+                </div>
+            </div>`).join('') || '<div class="empty">Няма данни за този месец</div>';
     } catch(e) { console.error(e); }
 }
 
@@ -259,36 +354,63 @@ async function loadTransactions() {
         const catSel = document.getElementById('filter-category');
         catSel.innerHTML = '<option value="">Всички категории</option>' +
             categories.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
-        const tbody = document.getElementById('transactions-table');
-        if (data.length === 0) {
-            tbody.innerHTML = '<tr><td colspan="6" class="empty">Няма транзакции</td></tr>';
-        } else {
-            tbody.innerHTML = data.map(t => {
+
+        // Таблица
+        document.getElementById('transactions-table').innerHTML = data.length === 0
+            ? '<tr><td colspan="6" class="empty">Няма транзакции</td></tr>'
+            : data.map(t => {
                 const cat = categories.find(c => c.id === t.category_id);
                 return `<tr>
                     <td>${t.date}</td>
                     <td>${t.description || '—'}</td>
-                    <td>${cat ? cat.name : t.category_id}</td>
+                    <td>${cat ? cat.name : '—'}</td>
                     <td><span class="badge ${t.type}">${t.type === 'income' ? 'Приход' : 'Разход'}</span></td>
                     <td><strong>${parseFloat(t.amount).toFixed(2)} лв</strong></td>
-                    <td><button class="btn btn-danger" onclick="deleteTransaction(${t.id})">🗑</button></td>
+                    <td><button class="btn-danger" onclick="deleteTransaction(${t.id})">🗑</button></td>
                 </tr>`;
             }).join('');
-        }
+
+        // Card list за телефон
+        document.getElementById('transactions-list').innerHTML = data.length === 0
+            ? '<div class="empty">Няма транзакции</div>'
+            : data.map(t => {
+                const cat = categories.find(c => c.id === t.category_id);
+                return `<div class="list-item">
+                    <div class="list-item-left">
+                        <span class="name">${t.description || cat?.name || '—'}</span>
+                        <span class="meta">${t.date} · ${cat?.name || '—'}</span>
+                    </div>
+                    <div class="list-item-right">
+                        <span class="amount ${t.type}">${parseFloat(t.amount).toFixed(2)} лв</span>
+                        <button class="btn-danger" onclick="deleteTransaction(${t.id})">🗑</button>
+                    </div>
+                </div>`;
+            }).join('');
     } catch(e) { console.error(e); }
 }
 
 async function loadCategories() {
     try {
         categories = await api('/categories/');
-        const tbody = document.getElementById('categories-table');
-        tbody.innerHTML = categories.map(c => `
+        document.getElementById('categories-table').innerHTML = categories.map(c => `
             <tr>
-                <td><div style="width:24px;height:24px;border-radius:50%;background:${c.color}"></div></td>
+                <td><div style="width:22px;height:22px;border-radius:50%;background:${c.color}"></div></td>
                 <td>${c.name}</td>
                 <td><span class="badge ${c.type}">${c.type === 'income' ? 'Приход' : 'Разход'}</span></td>
-                <td><button class="btn btn-danger" onclick="deleteCategory(${c.id})">🗑</button></td>
+                <td><button class="btn-danger" onclick="deleteCategory(${c.id})">🗑</button></td>
             </tr>`).join('');
+
+        document.getElementById('categories-list').innerHTML = categories.map(c => `
+            <div class="list-item">
+                <div class="list-item-left" style="flex-direction:row;align-items:center;gap:12px;">
+                    <div style="width:36px;height:36px;border-radius:50%;background:${c.color};flex-shrink:0"></div>
+                    <div>
+                        <span class="name">${c.name}</span><br>
+                        <span class="badge ${c.type}" style="margin-top:4px;display:inline-block">${c.type === 'income' ? 'Приход' : 'Разход'}</span>
+                    </div>
+                </div>
+                <button class="btn-danger" onclick="deleteCategory(${c.id})">🗑</button>
+            </div>`).join('');
     } catch(e) { console.error(e); }
 }
 
@@ -334,7 +456,6 @@ async function deleteCategory(id) {
     loadCategories();
 }
 
-// Начално зареждане
 (async () => {
     categories = await api('/categories/');
     loadDashboard();
